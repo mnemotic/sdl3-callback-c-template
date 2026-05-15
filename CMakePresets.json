@@ -1,0 +1,51 @@
+{
+  "version": 8,
+  "configurePresets": [
+    {
+      "name": "vcpkg",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/${presetName}/build",
+      "installDir": "${sourceDir}/out/${presetName}/install",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+      }
+    },
+    {
+      "name": "x64-dbg-vcpkg",
+      "displayName": "x64 Debug (vcpkg)",
+      "inherits": "vcpkg",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md",
+        "VCPKG_HOST_TRIPLET": "x64-windows-static-md"
+      }
+    },
+    {
+      "name": "x64-rel-vcpkg",
+      "displayName": "x64 Release (vcpkg)",
+      "inherits": "vcpkg",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static-md-release",
+        "VCPKG_HOST_TRIPLET": "x64-windows-static-md-release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "displayName": "x64 Debug (vcpkg)",
+      "name": "x64-dbg-vcpkg",
+      "configurePreset": "x64-dbg-vcpkg",
+      "jobs": 12,
+      "verbose": true
+    },
+    {
+      "displayName": "x64 Release (vcpkg)",
+      "name": "x64-rel-vcpkg",
+      "configurePreset": "x64-rel-vcpkg",
+      "jobs": 12,
+      "verbose": true
+    }
+  ]
+}
